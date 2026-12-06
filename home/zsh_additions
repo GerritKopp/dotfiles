@@ -17,6 +17,11 @@ if [ -d ${HOME}/.bin ]; then
   export PATH="$PATH:${HOME}/.bin"
 fi
 
+# Add ~/.local/bin to PATH
+if [ -d ${HOME}/.bin ]; then
+  export PATH="$PATH:${HOME}/.local/bin"
+fi
+
 # Use Starship prompt if available (https://starship.rs)
 if type starship &>/dev/null; then
   eval "$(starship init zsh)"
