@@ -26,15 +26,11 @@ $conda\
 [](fg:sapphire bg:lavender)\
 $time\
 [ ](fg:lavender)\
-$fill\
 $cmd_duration\
 $line_break\
 $character"""
 
 palette = 'catppuccin_mocha'
-
-[fill]
-symbol = " "
 
 [os]
 disabled = false

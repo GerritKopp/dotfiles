@@ -1,6 +1,11 @@
+# Deduplicate PATH and FPATH entries
+typeset -U path fpath
+
 # Make brew completions available
-if type brew &>/dev/null; then
-  FPATH=$(brew --prefix)/share/zsh/site-functions:$FPATH
+if [[ -n "${HOMEBREW_PREFIX:-}" ]]; then
+  FPATH="${HOMEBREW_PREFIX}/share/zsh/site-functions:${FPATH}"
+elif type brew &>/dev/null; then
+  FPATH="$(brew --prefix)/share/zsh/site-functions:${FPATH}"
 fi
 # Add sbin
 export PATH="$PATH:/usr/local/sbin"
@@ -10,15 +15,17 @@ autoload -U compinit && compinit
 zmodload -i zsh/complist
 
 # Set Java home
-export JAVA_HOME=$(/usr/libexec/java_home)
+if /usr/libexec/java_home &>/dev/null; then
+  export JAVA_HOME="$(/usr/libexec/java_home)"
+fi
 
 # Add ~/.bin to PATH
-if [ -d ${HOME}/.bin ]; then
+if [ -d "${HOME}/.bin" ]; then
   export PATH="$PATH:${HOME}/.bin"
 fi
 
 # Add ~/.local/bin to PATH
-if [ -d ${HOME}/.bin ]; then
+if [ -d "${HOME}/.local/bin" ]; then
   export PATH="$PATH:${HOME}/.local/bin"
 fi
 
@@ -45,11 +52,12 @@ zstyle ':completion:*:default' list-colors ''
 
 # Set current working directory as window title
 function set_win_title(){
-    echo -ne "\033]0; $PWD \007"
+    printf '\033]0; %s \007' "$PWD"
 }
-precmd_functions+=(set_win_title)
+autoload -Uz add-zsh-hook
+add-zsh-hook precmd set_win_title
 
 # Load ~/.zsh_extra if it exists
-if [ -f ${HOME}/.zsh_extra ]; then
-  . ${HOME}/.zsh_extra
+if [ -f "${HOME}/.zsh_extra" ]; then
+  . "${HOME}/.zsh_extra"
 fi

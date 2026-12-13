@@ -1,1 +1,36 @@
+# macOS
 .DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+
+# Vim / Nano / Editor temporary & backup files
+*.swp
+*.swo
+*.swn
+*.un~
+*~
+*.save
+*.save.*
+Session.vim
+.netrwhist
+
+# IDEs / Editors
+.vscode/
+.idea/
+*.sublime-workspace
+
+# Local / private overrides & secrets
+*.local
+.env
+.env.*
+zsh_extra
+.zsh_extra
+
+# Temporary & backup files
+*.bak
+*.orig
+*.tmp
+*.log
